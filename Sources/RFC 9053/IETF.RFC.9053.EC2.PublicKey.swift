@@ -44,8 +44,10 @@ extension IETF.RFC.`9053`.EC2 {
             switch key[Label.y] {
             case .bytes(let coordinate)? where coordinate.count == curve.coordinateLength ?? coordinate.count:
                 y = .coordinate(coordinate)
+
             case .bool(let sign)?:
                 y = .sign(sign)
+
             default:
                 throw .coordinate(Label.y)
             }

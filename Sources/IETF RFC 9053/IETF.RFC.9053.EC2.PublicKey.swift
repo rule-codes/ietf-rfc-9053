@@ -15,14 +15,6 @@ extension IETF.RFC.`9053`.EC2 {
         /// `y`: the coordinate, or the sign of a compressed point.
         public let y: Y
 
-        /// The second coordinate of a point, or only its sign when the point is compressed (section 7.1.1).
-        public enum Y: Sendable, Hashable {
-            /// The y coordinate, with its leading zero bytes.
-            case coordinate([UInt8])
-            /// The sign bit of y, as SEC 1 computes it for a compressed point.
-            case sign(Bool)
-        }
-
         public init(curve: IETF.RFC.`9053`.Curve, x: [UInt8], y: Y) {
             self.curve = curve
             self.x = x
@@ -61,18 +53,18 @@ extension IETF.RFC.`9053`.EC2.PublicKey {
     /// The public key as a COSE key, with `alg` when one is given.
     public func key(algorithm: IETF.RFC.`9053`.Algorithm? = nil) -> IETF.RFC.`9052`.Key {
         var pairs: [IETF.RFC.`8949`.Pair] = [
-            .init(key: IETF.RFC.`9052`.Key.Label.keyType, value: IETF.RFC.`8949`.Value(IETF.RFC.`9053`.KeyType.ec2.rawValue))
+            .init(key: IETF.RFC.`9052`.Key.Label.keyType, value: IETF.RFC.`9053`.KeyType.ec2.value)
         ]
         if let algorithm {
             pairs.append(.init(key: IETF.RFC.`9052`.Key.Label.algorithm, value: algorithm.value))
         }
-        pairs.append(.init(key: IETF.RFC.`9053`.EC2.Label.curve, value: IETF.RFC.`8949`.Value(curve.rawValue)))
+        pairs.append(.init(key: IETF.RFC.`9053`.EC2.Label.curve, value: curve.value))
         pairs.append(.init(key: IETF.RFC.`9053`.EC2.Label.x, value: .bytes(x)))
         switch y {
         case .coordinate(let coordinate): pairs.append(.init(key: IETF.RFC.`9053`.EC2.Label.y, value: .bytes(coordinate)))
         case .sign(let sign): pairs.append(.init(key: IETF.RFC.`9053`.EC2.Label.y, value: .bool(sign)))
         }
-        do {
+        do throws(IETF.RFC.`9052`.Error) {
             return try IETF.RFC.`9052`.Key(.map(pairs))
         } catch {
             preconditionFailure("an EC2 public key always makes a valid COSE key: \(error)")

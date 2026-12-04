@@ -45,3 +45,9 @@ extension IETF.RFC.`9053`.Curve {
         }
     }
 }
+
+extension IETF.RFC.`9053`.Curve {
+
+    /// The curve as a CBOR integer, the value of a `crv` parameter.
+    public var value: IETF.RFC.`8949`.Value { IETF.RFC.`8949`.Value(rawValue) }
+}

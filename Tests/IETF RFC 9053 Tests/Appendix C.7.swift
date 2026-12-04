@@ -1,4 +1,4 @@
-import RFC_9053
+import IETF_RFC_9053
 
 /// The COSE key sets of RFC 9052 Appendix C.7, transcribed from their diagnostic notation.
 enum Appendix {

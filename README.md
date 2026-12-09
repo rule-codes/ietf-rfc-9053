@@ -9,4 +9,4 @@ Use this package for the identifiers and key types of COSE's initial algorithms 
 - Whether the point lies on its curve is checked by the signature algorithm that uses it, not here.
 - `key(algorithm:)` writes a public key back as a COSE key that reads back to the same public key.
 - Algorithms, key types and curves are open sets of integers with the registry's values as constants, so an unknown value is kept, not refused. A text `alg` is private use and has no `IETF.RFC.`9053`.Algorithm`.
-- The signing, MAC and encryption operations themselves are not here. ECDSA verification over P-256 is in swift-fips-186-5.
+- The signing, MAC and encryption operations themselves are not here. ECDSA verification over P-256 is in fips-186-5.

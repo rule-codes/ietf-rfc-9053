@@ -1,18 +1,11 @@
 extension IETF.RFC.`9053`.EC2 {
 
-    /// The public key of an EC2 COSE key: a curve and a point on it.
-    ///
-    /// Whether the point lies on the curve is not checked here; that belongs to the signature algorithm that uses
-    /// the key.
     public struct PublicKey: Sendable, Hashable {
 
-        /// `crv`.
         public let curve: IETF.RFC.`9053`.Curve
 
-        /// `x`, with its leading zero bytes.
         public let x: [UInt8]
 
-        /// `y`: the coordinate, or the sign of a compressed point.
         public let y: Y
 
         public init(curve: IETF.RFC.`9053`.Curve, x: [UInt8], y: Y) {
@@ -21,10 +14,6 @@ extension IETF.RFC.`9053`.EC2 {
             self.y = y
         }
 
-        /// The public key a COSE key holds.
-        ///
-        /// Refused when `kty` is not EC2, `crv` is missing or not an integer, `x` or `y` is missing or of the wrong
-        /// type, a coordinate of P-256, P-384 or P-521 does not have that curve's length, or the key carries `d`.
         public init(_ key: IETF.RFC.`9052`.Key) throws(IETF.RFC.`9053`.Error) {
             guard key.keyType.integer == IETF.RFC.`9053`.KeyType.ec2.rawValue else { throw .keyType(key.keyType) }
             guard let curve = key[Label.curve]?.integer.map(IETF.RFC.`9053`.Curve.init(rawValue:)) else { throw .curve }
@@ -50,7 +39,6 @@ extension IETF.RFC.`9053`.EC2 {
 
 extension IETF.RFC.`9053`.EC2.PublicKey {
 
-    /// The public key as a COSE key, with `alg` when one is given.
     public func key(algorithm: IETF.RFC.`9053`.Algorithm? = nil) -> IETF.RFC.`9052`.Key {
         var pairs: [IETF.RFC.`8949`.Pair] = [
             .init(key: IETF.RFC.`9052`.Key.Label.keyType, value: IETF.RFC.`9053`.KeyType.ec2.value)

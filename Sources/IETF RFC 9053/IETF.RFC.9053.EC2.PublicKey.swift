@@ -40,9 +40,9 @@ extension IETF.RFC.`9053`.EC2 {
 extension IETF.RFC.`9053`.EC2.PublicKey {
 
     public func key(algorithm: IETF.RFC.`9053`.Algorithm? = nil) -> IETF.RFC.`9052`.Key {
-        var pairs: [IETF.RFC.`8949`.Pair] = [
-            .init(key: IETF.RFC.`9052`.Key.Label.keyType, value: IETF.RFC.`9053`.KeyType.ec2.value)
-        ]
+        var pairs: [IETF.RFC.`8949`.Pair] = []
+        pairs.reserveCapacity(algorithm == nil ? 4 : 5)
+        pairs.append(.init(key: IETF.RFC.`9052`.Key.Label.keyType, value: IETF.RFC.`9053`.KeyType.ec2.value))
         if let algorithm {
             pairs.append(.init(key: IETF.RFC.`9052`.Key.Label.algorithm, value: algorithm.value))
         }

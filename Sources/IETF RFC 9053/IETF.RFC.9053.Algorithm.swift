@@ -45,3 +45,10 @@ extension IETF.RFC.`9053`.Algorithm {
 
     public var value: IETF.RFC.`8949`.Value { IETF.RFC.`8949`.Value(rawValue) }
 }
+
+extension Int64 {
+
+    public init(_ algorithm: IETF.RFC.`9053`.Algorithm) {
+        self = algorithm.rawValue
+    }
+}

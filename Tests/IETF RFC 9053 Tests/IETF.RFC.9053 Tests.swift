@@ -17,6 +17,11 @@ extension IETF.RFC.`9053` {
         }
 
         @Test
+        func `an algorithm converts to its registry integer`() {
+            #expect(Int64(IETF.RFC.`9053`.Algorithm.es256) == -7)
+        }
+
+        @Test
         func `the Appendix C.7.2 private keys are not public keys`() throws {
             let keys = try IETF.RFC.`9052`.KeySet(Appendix.privateKeys).keys
             #expect(throws: IETF.RFC.`9053`.Error.privateKey) { try IETF.RFC.`9053`.EC2.PublicKey(keys[0]) }

@@ -37,5 +37,27 @@
                 Benchmark.consume(key.key())
             }
         }
+
+        // CEILING: Reading the integer out of a CBOR value makes no allocation.
+        @Test
+        func `IETF.RFC.9053.Algorithm.init(_:) reads the integer`() {
+            let value = IETF.RFC.`9053`.Algorithm.es256.value
+            Self.record("IETF.RFC.`9053`.Algorithm.init(_:)", expected: 0) {
+                Benchmark.consume(IETF.RFC.`9053`.Algorithm(value))
+            }
+        }
+
+        // CEILING: Reading the key out of a COSE key makes no allocation.
+        @Test
+        func `IETF.RFC.9053.EC2.PublicKey.init(_:) reads the key`() throws {
+            let key = IETF.RFC.`9053`.EC2.PublicKey(curve: .p256, x: [1, 2, 3], y: .coordinate([1, 2, 3])).key()
+            Self.record("IETF.RFC.`9053`.EC2.PublicKey.init(_:)", expected: 0) {
+                do throws(IETF.RFC.`9053`.Error) {
+                    Benchmark.consume(try IETF.RFC.`9053`.EC2.PublicKey(key))
+                } catch {
+                    Benchmark.consume(error)
+                }
+            }
+        }
     }
 #endif

@@ -55,7 +55,7 @@ extension IETF.RFC.`9053`.EC2.PublicKey {
         do throws(IETF.RFC.`9052`.Error) {
             return try IETF.RFC.`9052`.Key(.map(pairs))
         } catch {
-            preconditionFailure("an EC2 public key always makes a valid COSE key: \(error)")
+            preconditionFailure()
         }
     }
 }

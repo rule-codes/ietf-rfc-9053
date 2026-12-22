@@ -1,6 +1,6 @@
 extension IETF.RFC.`9053` {
 
-    public enum Error: Swift.Error, Sendable, Equatable {
+    public enum Error: Swift.Error, Equatable {
 
         case keyType(IETF.RFC.`8949`.Value)
 
@@ -11,3 +11,5 @@ extension IETF.RFC.`9053` {
         case privateKey
     }
 }
+
+extension IETF.RFC.`9053`.Error: Swift.Hashable {}

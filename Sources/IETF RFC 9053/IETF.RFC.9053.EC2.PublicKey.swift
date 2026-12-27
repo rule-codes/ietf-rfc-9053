@@ -15,7 +15,8 @@ extension IETF.RFC.`9053`.EC2 {
         }
 
         public init(_ key: IETF.RFC.`9052`.Key) throws(IETF.RFC.`9053`.Error) {
-            guard key.keyType.integer == IETF.RFC.`9053`.KeyType.ec2.rawValue else { throw .keyType(key.keyType) }
+            let keyType = key.keyType
+            guard keyType.integer == IETF.RFC.`9053`.KeyType.ec2.rawValue else { throw .keyType(keyType) }
             guard let curve = key[Label.curve]?.integer.map(IETF.RFC.`9053`.Curve.init(rawValue:)) else { throw .curve }
             guard key[Label.d] == nil else { throw .privateKey }
             guard let x = key[Label.x]?.bytes, x.count == curve.coordinateLength ?? x.count else {
@@ -39,7 +40,7 @@ extension IETF.RFC.`9053`.EC2 {
 
 extension IETF.RFC.`9053`.EC2.PublicKey {
 
-    public func key(algorithm: IETF.RFC.`9053`.Algorithm? = nil) -> IETF.RFC.`9052`.Key {
+    public func value(algorithm: IETF.RFC.`9053`.Algorithm? = nil) -> IETF.RFC.`8949`.Value {
         var pairs: [IETF.RFC.`8949`.Pair] = []
         pairs.reserveCapacity(algorithm == nil ? 4 : 5)
         pairs.append(.init(key: IETF.RFC.`9052`.Key.Label.keyType, value: IETF.RFC.`9053`.KeyType.ec2.value))
@@ -52,10 +53,6 @@ extension IETF.RFC.`9053`.EC2.PublicKey {
         case .coordinate(let coordinate): pairs.append(.init(key: IETF.RFC.`9053`.EC2.Label.y, value: .bytes(coordinate)))
         case .sign(let sign): pairs.append(.init(key: IETF.RFC.`9053`.EC2.Label.y, value: .bool(sign)))
         }
-        do throws(IETF.RFC.`9052`.Error) {
-            return try IETF.RFC.`9052`.Key(.map(pairs))
-        } catch {
-            preconditionFailure()
-        }
+        return .map(pairs)
     }
 }

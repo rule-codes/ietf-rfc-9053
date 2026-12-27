@@ -32,8 +32,8 @@ extension IETF.RFC.`9053` {
         func `a public key writes back to the COSE key it was read from`() throws {
             let key = try IETF.RFC.`9052`.KeySet(Appendix.publicKeys).keys[1]
             let publicKey = try IETF.RFC.`9053`.EC2.PublicKey(key)
-            #expect(try IETF.RFC.`9053`.EC2.PublicKey(publicKey.key()) == publicKey)
-            let withAlgorithm = publicKey.key(algorithm: .es256)
+            #expect(try IETF.RFC.`9053`.EC2.PublicKey(IETF.RFC.`9052`.Key(publicKey.value())) == publicKey)
+            let withAlgorithm = try IETF.RFC.`9052`.Key(publicKey.value(algorithm: .es256))
             #expect(withAlgorithm.algorithm == -7)
             var expected: [UInt8] = [0xa5, 0x01, 0x02, 0x03, 0x26, 0x20, 0x01, 0x21, 0x58, 0x20]
             expected += publicKey.x
@@ -47,6 +47,7 @@ extension IETF.RFC.`9053` {
             let x = [UInt8](repeating: 7, count: 32)
             let key = try IETF.RFC.`9053`.EC2.PublicKey(IETF.RFC.`9052`.Key([1: 2, -1: 1, -2: .bytes(x), -3: true]))
             #expect(key.y == .sign(true))
+            #expect(IETF.RFC.`8949`.encode(key.value()) == [0xa4, 0x01, 0x02, 0x20, 0x01, 0x21, 0x58, 0x20] + x + [0x22, 0xf5])
         }
 
         @Test

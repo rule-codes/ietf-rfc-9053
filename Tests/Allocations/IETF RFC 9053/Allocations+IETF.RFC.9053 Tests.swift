@@ -28,13 +28,13 @@
             }
         }
 
-        // CEILING: The key keeps one array of four pairs, and each of its five CBOR values is one box:
+        // CEILING: The map keeps one array of four pairs, and each of its five CBOR values is one box:
         //   the key type, the curve, x, y and the map that holds them.
         @Test
-        func `IETF.RFC.9053.EC2.PublicKey.key(algorithm:) makes the key`() {
+        func `IETF.RFC.9053.EC2.PublicKey.value(algorithm:) makes the CBOR map`() {
             let key = IETF.RFC.`9053`.EC2.PublicKey(curve: .p256, x: [1, 2, 3], y: .coordinate([1, 2, 3]))
-            Self.record("IETF.RFC.`9053`.EC2.PublicKey.key(algorithm:)", expected: 6) {
-                Benchmark.consume(key.key())
+            Self.record("IETF.RFC.`9053`.EC2.PublicKey.value(algorithm:)", expected: 6) {
+                Benchmark.consume(key.value())
             }
         }
 
@@ -50,7 +50,8 @@
         // CEILING: Reading the key out of a COSE key makes no allocation.
         @Test
         func `IETF.RFC.9053.EC2.PublicKey.init(_:) reads the key`() throws {
-            let key = IETF.RFC.`9053`.EC2.PublicKey(curve: .p256, x: [1, 2, 3], y: .coordinate([1, 2, 3])).key()
+            let coordinate = [UInt8](repeating: 1, count: 32)
+            let key = try IETF.RFC.`9052`.Key(IETF.RFC.`9053`.EC2.PublicKey(curve: .p256, x: coordinate, y: .coordinate(coordinate)).value())
             Self.record("IETF.RFC.`9053`.EC2.PublicKey.init(_:)", expected: 0) {
                 do throws(IETF.RFC.`9053`.Error) {
                     Benchmark.consume(try IETF.RFC.`9053`.EC2.PublicKey(key))

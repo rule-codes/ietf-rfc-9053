@@ -1,5 +1,7 @@
 # ietf-rfc-9053
 
+An independent implementation of IETF RFC 9053. Not affiliated with, endorsed by or certified by the IETF.
+
 Use this package for the identifiers and key types of COSE's initial algorithms (RFC 9053): which algorithm an alg names, which curve a crv names, and the public key an EC2 COSE key holds.
 
 Class: standard.

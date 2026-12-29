@@ -39,7 +39,7 @@ extension IETF.RFC.`9053` {
             expected += publicKey.x
             expected += [0x22, 0x58, 0x20]
             expected += hex("20138bf82dc1b6d562be0fa54ab7804a3a64b6d72ccfed6b6fb6ed28bbfc117e")
-            #expect(IETF.RFC.`8949`.encode(withAlgorithm.value) == expected)
+            #expect(try IETF.RFC.`8949`.encode(withAlgorithm.value) == expected)
         }
 
         @Test
@@ -47,7 +47,7 @@ extension IETF.RFC.`9053` {
             let x = [UInt8](repeating: 7, count: 32)
             let key = try IETF.RFC.`9053`.EC2.PublicKey(IETF.RFC.`9052`.Key([1: 2, -1: 1, -2: .bytes(x), -3: true]))
             #expect(key.y == .sign(true))
-            #expect(IETF.RFC.`8949`.encode(key.value()) == [0xa4, 0x01, 0x02, 0x20, 0x01, 0x21, 0x58, 0x20] + x + [0x22, 0xf5])
+            #expect(try IETF.RFC.`8949`.encode(key.value()) == [0xa4, 0x01, 0x02, 0x20, 0x01, 0x21, 0x58, 0x20] + x + [0x22, 0xf5])
         }
 
         @Test

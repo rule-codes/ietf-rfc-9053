@@ -20,6 +20,16 @@ extension IETF.RFC.`9053`.Algorithm {
 
     public static let edDSA = Self(rawValue: -8)
 
+    public static let esp256 = Self(rawValue: -9)
+
+    public static let esp384 = Self(rawValue: -51)
+
+    public static let esp512 = Self(rawValue: -52)
+
+    public static let ed25519 = Self(rawValue: -19)
+
+    public static let ed448 = Self(rawValue: -53)
+
     public static let hmac256Truncated64 = Self(rawValue: 4)
 
     public static let hmac256 = Self(rawValue: 5)

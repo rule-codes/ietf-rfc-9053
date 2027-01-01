@@ -85,5 +85,14 @@ extension IETF.RFC.`9053` {
             #expect(IETF.RFC.`9053`.Algorithm(IETF.RFC.`8949`.Value(-7)) == .es256)
             #expect(IETF.RFC.`9053`.Algorithm("ES256") == nil)
         }
+
+        @Test
+        func `the fully-specified identifiers are those of RFC 9864`() {
+            #expect(IETF.RFC.`9053`.Algorithm.esp256.rawValue == -9)
+            #expect(IETF.RFC.`9053`.Algorithm.esp384.rawValue == -51)
+            #expect(IETF.RFC.`9053`.Algorithm.esp512.rawValue == -52)
+            #expect(IETF.RFC.`9053`.Algorithm.ed25519.rawValue == -19)
+            #expect(IETF.RFC.`9053`.Algorithm.ed448.rawValue == -53)
+        }
     }
 }
